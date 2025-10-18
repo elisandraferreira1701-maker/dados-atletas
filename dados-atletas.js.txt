@@ -1,0 +1,1159 @@
+class Atleta {
+  constructor(nome, idade, peso, altura, notas) {
+    this.nome = nome;
+    this.idade = idade;
+    this.peso = peso;
+    this.altura = altura;
+    this.notas = notas;
+  }
+calculaCategoria() {
+    if (this.idade >= 9 && this.idade <= 11) {
+      return "Infantil";
+    } else if (this.idade >= 12 && this.idade <= 13) {
+      return "Juvenil";
+    } else if (this.idade >= 14 && this.idade <= 15) {
+      return "Intermediário";
+} else if (this.idade >= 16 && this.idade <= 30) {
+      return "Adulto";
+    } else {
+      return "Sem categoria";
+    }
+  }
+
+  calculaIMC() {
+    return this.peso / (this.altura * this.altura);
+  }
+
+  calculaMediaValida() {
+    const notasOrdenadas = this.notas.slice().sort((a, b) => a - b);
+    const notasValidas = notasOrdenadas.slice(1, notasOrdenadas.length - 1);
+    const soma = notasValidas.reduce((total, nota) => total + nota, 0);
+    return soma / notasValidas.length;
+  }
+obtemNomeAtleta() {
+    return this.nome;
+  }
+
+  obtemIdadeAtleta() {
+    return this.idade;
+  }
+
+  obtemPesoAtleta() {
+    return this.peso;
+  }
+obtemNotasAtleta() {
+    return this.notas;
+  }
+
+  obtemCategoria() {
+    return this.calculaCategoria();
+  }
+
+  obtemIMC() {
+    return this.calculaIMC();
+  }
+
+  obtemMediaValida() {
+    return this.calculaMediaValida();
+  }
+}
+
+
+
+
+  
+  
+
+
+
+
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+   
+    
+
+
+
+
+
+
+Hoje
+Você disse
+Você deverá criar uma função capaz de receber uma matriz de objetos contendo o nome do atleta e as cinco notas atribuídas. A sua função deverá calcular a média das notas sem considerar a maior e menor nota do atleta. Por fim, deverá apresentar ao usuário o nome de cada atleta, seguido das notas e da média calculada.
+
+Utilize a seguinte entrada:
+
+let atletas = [
+ {
+   nome: "Cesar Abascal",
+   notas: [10, 9.34, 8.42, 10, 7.88]
+ },
+ {
+   nome: "Fernando Puntel",
+   notas:  [8, 10, 10, 7, 9.33]
+ },
+ {
+   nome: "Daiane Jelinsky",
+   notas: [7, 10, 9.5, 9.5, 8]
+ },
+ {
+   nome: "Bruno Castro",
+   notas: [10, 10, 10, 9, 9.5]
+ }
+O Copilot disse
+Claro! Aqui está uma função em JavaScript que recebe a matriz de atletas com suas notas, calcula a média das três notas centrais (excluindo a maior e a menor), e exibe o nome do atleta, as notas e a média válida:
+
+javascript
+
+
+Copiar
+let atletas = [
+  {
+    nome: "Cesar Abascal",
+    notas: [10, 9.34, 8.42, 10, 7.88]
+  },
+  {
+    nome: "Fernando Puntel",
+    notas: [8, 10, 10, 7, 9.33]
+  },
+  {
+    nome: "Daiane Jelinsky",
+    notas: [7, 10, 9.5, 9.5, 8]
+  },
+  {
+    nome: "Bruno Castro",
+    notas: [10, 10, 10, 9, 9.5]
+  }
+];
+
+function calcularMediaAtletas(listaAtletas) {
+  for (let i = 0; i < listaAtletas.length; i++) {
+    let atleta = listaAtletas[i];
+    let notas = atleta.notas.slice(); // cópia das notas para não alterar o original
+    let notasOrdenadas = notas.sort((a, b) => a - b);
+    let notasValidas = notasOrdenadas.slice(1, 4); // remove a menor e a maior nota
+    let soma = 0;
+
+    notasValidas.forEach(function(nota) {
+      soma += nota;
+    });
+
+    let media = soma / notasValidas.length;
+
+    console.log(`Atleta: ${atleta.nome}`);
+    console.log(`Notas Obtidas: ${notas.join(",")}`);
+    console.log(`Média Válida: ${media.toFixed(2)}\n`);
+  }
+}
+
+calcularMediaAtletas(atletas);
+📝 Explicação:
+notas.slice() cria uma cópia das notas para não modificar o array original.
+
+sort((a, b) => a - b) ordena as notas em ordem crescente.
+
+slice(1, 4) seleciona as três notas do meio, descartando a menor e a maior.
+
+A média é calculada com base nessas três notas e exibida com duas casas decimais.
+
+Se quiser, posso te ajudar a transformar isso em um projeto completo com README para subir no GitHub também!
+
+
+
+
+
+Editar em uma página
+Você disse
+Entrega
+
+Você deverá criar um repositório na sua conta do GitHub chamado notas-atletas e adicionar na branch main/master um arquivo notas-atletas.js contendo a solução do projeto. Configure o repositório como público e insira o link para ele no campo Link da solução. Lembre-se de adicionar o link completo, começando com https://. Ele será parecido com isto:
+
+https://github.com/nomedeusuario/notas-atletas
+👉🏻 Dica 1: Para testar o seu projeto de certificação antes de enviá-lo, você pode abrir qualquer atividade do DEVstart, limpar o campo de digitação e inserir o código do seu projeto. Verifique a saída no console do DEVstart para se certificar de que seu projeto está funcionando corretamente.
+
+👉🏻 Dica 2: Você pode procurar por "Como criar um arquivo readme.md" no Google e aprender uma habilidade nova. Assim, você pode criar um arquivo readme.md contendo toda a explicação sobre o seu projeto e como executá-lo. Isso será um diferencial muito interessante para o seu projeto que chamará a atenção de futuros recrutadores.
+O Copilot disse
+Perfeito, Elisandra! Aqui está um passo a passo para você concluir a entrega do seu projeto notas-atletas no GitHub:
+
+✅ Etapas para entrega do projeto
+1. Crie o repositório no GitHub
+Acesse https://github.com
+
+Clique em "New repository"
+
+Nomeie como: notas-atletas
+
+Marque como público
+
+Marque a opção "Add a README file" (opcional, mas recomendado)
+
+Clique em "Create repository"
+
+2. Crie o arquivo notas-atletas.js
+No seu computador:
+
+Crie uma pasta chamada notas-atletas
+
+Dentro dela, crie um arquivo chamado notas-atletas.js
+
+Copie e cole o seguinte código:
+
+javascript
+
+
+Copiar
+let atletas = [
+  {
+    nome: "Cesar Abascal",
+    notas: [10, 9.34, 8.42, 10, 7.88]
+  },
+  {
+    nome: "Fernando Puntel",
+    notas: [8, 10, 10, 7, 9.33]
+  },
+  {
+    nome: "Daiane Jelinsky",
+    notas: [7, 10, 9.5, 9.5, 8]
+  },
+  {
+    nome: "Bruno Castro",
+    notas: [10, 10, 10, 9, 9.5]
+  }
+];
+
+function calcularMediaAtletas(listaAtletas) {
+  for (let i = 0; i < listaAtletas.length; i++) {
+    let atleta = listaAtletas[i];
+    let notas = atleta.notas.slice();
+    let notasOrdenadas = notas.sort((a, b) => a - b);
+    let notasValidas = notasOrdenadas.slice(1, 4);
+    let soma = 0;
+
+    notasValidas.forEach(function(nota) {
+      soma += nota;
+    });
+
+    let media = soma / notasValidas.length;
+
+    console.log(`Atleta: ${atleta.nome}`);
+    console.log(`Notas Obtidas: ${notas.join(",")}`);
+    console.log(`Média Válida: ${media.toFixed(2)}\n`);
+  }
+}
+
+calcularMediaAtletas(atletas);
+3. Suba o projeto para o GitHub
+Se você usa Git no seu computador:
+
+bash
+
+
+Copiar
+cd notas-atletas
+git init
+git add .
+git commit -m "Projeto notas-atletas"
+git branch -M main
+git remote add origin https://github.com/seu-usuario/notas-atletas.git
+git push -u origin main
+Substitua seu-usuario pelo seu nome de usuário do GitHub.
+
+4. (Opcional, mas recomendado) Crie um README.md
+Adicione um arquivo README.md com:
+
+Nome do projeto
+
+Descrição do que ele faz
+
+Como executar
+
+Exemplo de saída
+
+Créditos (se quiser)
+
+5. Cole o link no campo de entrega
+Depois de subir tudo, copie o link do repositório, que será algo como:
+
+Código
+
+
+Copiar
+https://github.com/seu-usuario/notas-atletas
+Cole esse link no campo Link da solução na plataforma DEVstart.
+
+Se quiser, posso te ajudar a montar um README.md bonito e profissional também. Quer que eu crie um modelo para você?
+
+
+
+
+
+Editar em uma página
+Você disse
+como criar no computador a pasta chamada notas-atletas w dentro dela criar o arquivo chamado notas-atletas.js?
+O Copilot disse
+Ótima pergunta, Elisandra! Aqui vai um passo a passo simples para você criar a pasta notas-atletas e o arquivo notas-atletas.js no seu computador, usando o Windows:
+
+🖥️ Opção 1: Usando o Explorador de Arquivos (sem terminal)
+Crie a pasta:
+
+Vá até a área de trabalho (ou onde quiser criar a pasta)
+
+Clique com o botão direito → Novo → Pasta
+
+Nomeie como: notas-atletas
+
+Crie o arquivo:
+
+Entre na pasta notas-atletas
+
+Clique com o botão direito → Novo → Documento de Texto
+
+Nomeie como: notas-atletas.js (certifique-se de que a extensão .txt seja substituída por .js)
+
+Se aparecer um aviso sobre alterar a extensão, clique em Sim
+
+Abra o arquivo:
+
+Clique duas vezes para abrir com o Bloco de Notas ou clique com o botão direito → Abrir com → Visual Studio Code (se tiver instalado)
+
+💻 Opção 2: Usando o Terminal (Prompt de Comando)
+Pressione Windows + R, digite cmd e pressione Enter
+
+Digite os comandos abaixo:
+
+bash
+
+
+Copiar
+cd Desktop
+mkdir notas-atletas
+cd notas-atletas
+echo. > notas-atletas.js
+Isso vai criar a pasta e o arquivo diretamente na sua área de trabalho.
+
+Se quiser, posso te ajudar a abrir esse arquivo no Visual Studio Code e colar o código do projeto. Quer seguir por esse caminho?
+
+
+
+
+
+Editar em uma página
+Você disse
+sim
+O Copilot disse
+Perfeito! Agora vamos abrir o arquivo notas-atletas.js no Visual Studio Code e colar o código do projeto:
+
+🧭 Passo a passo para abrir o arquivo no VS Code
+1. Abra o Visual Studio Code
+Clique no ícone do VS Code na sua área de trabalho ou menu iniciar.
+
+2. Abra a pasta do projeto
+No VS Code, clique em Arquivo > Abrir Pasta...
+
+Navegue até onde você criou a pasta notas-atletas (por exemplo, na Área de Trabalho)
+
+Selecione a pasta e clique em Selecionar Pasta
+
+3. Abra o arquivo notas-atletas.js
+No painel lateral esquerdo, clique duas vezes no arquivo notas-atletas.js para abri-lo
+
+4. Cole o código do projeto
+Copie e cole este código dentro do arquivo:
+
+javascript
+
+
+Copiar
+let atletas = [
+  {
+    nome: "Cesar Abascal",
+    notas: [10, 9.34, 8.42, 10, 7.88]
+  },
+  {
+    nome: "Fernando Puntel",
+    notas: [8, 10, 10, 7, 9.33]
+  },
+  {
+    nome: "Daiane Jelinsky",
+    notas: [7, 10, 9.5, 9.5, 8]
+  },
+  {
+    nome: "Bruno Castro",
+    notas: [10, 10, 10, 9, 9.5]
+  }
+];
+
+function calcularMediaAtletas(listaAtletas) {
+  for (let i = 0; i < listaAtletas.length; i++) {
+    let atleta = listaAtletas[i];
+    let notas = atleta.notas.slice();
+    let notasOrdenadas = notas.sort((a, b) => a - b);
+    let notasValidas = notasOrdenadas.slice(1, 4);
+    let soma = 0;
+
+    notasValidas.forEach(function(nota) {
+      soma += nota;
+    });
+
+    let media = soma / notasValidas.length;
+
+    console.log(`Atleta: ${atleta.nome}`);
+    console.log(`Notas Obtidas: ${notas.join(",")}`);
+    console.log(`Média Válida: ${media.toFixed(2)}\n`);
+  }
+}
+
+calcularMediaAtletas(atletas);
+5. Salve o arquivo
+Pressione Ctrl + S para salvar
+
+🧪 Como testar o código
+No VS Code, abra o terminal:
+
+Vá em Terminal > Novo Terminal (ou pressione Ctrl + aspas)
+
+No terminal, digite:
+
+bash
+
+
+Copiar
+node notas-atletas.js
+Isso vai executar o seu código e mostrar os resultados no console.
+
+Se quiser, posso te ajudar a criar o README.md agora para deixar seu repositório ainda mais completo e profissional. Quer que eu monte um modelo para você?
+
+
+
+
+
+Editar em uma página
+Você disse
+prpreciso salvar no bloco de notas antes de subir o projeto no basch no git?
+O Copilot disse
+Você não precisa usar o Bloco de Notas especificamente — o importante é que o arquivo notas-atletas.js esteja criado e salvo corretamente no seu computador antes de subir para o GitHub usando o terminal (bash/git).
+
+Aqui está o que você precisa garantir:
+
+✅ O que precisa estar pronto antes de subir com Git
+A pasta do projeto criada — por exemplo: notas-atletas
+
+O arquivo notas-atletas.js salvo dentro da pasta
+
+Pode ser criado com Bloco de Notas, Visual Studio Code, ou qualquer editor de texto
+
+O conteúdo do arquivo deve estar completo e funcionando
+
+💡 Dica: Use o Visual Studio Code
+Como você já está usando o VS Code, é melhor criar e salvar o arquivo por lá:
+
+Abra o VS Code
+
+Vá em Arquivo > Abrir Pasta... e selecione a pasta notas-atletas
+
+Clique em Novo Arquivo e nomeie como notas-atletas.js
+
+Cole o código do projeto
+
+Pressione Ctrl + S para salvar
+
+Depois disso, você pode abrir o terminal e subir o projeto com os comandos do Git.
+
+Se quiser, posso te guiar passo a passo para subir esse projeto agora. Quer que eu te acompanhe nisso?
+
+
+
+
+
+Editar em uma página
+Você disse
+como faço isso dentro github?
+O Copilot disse
+Ótimo, Elisandra! Agora vou te mostrar como criar o repositório e subir seu projeto diretamente pelo site do GitHub, sem precisar usar terminal ou comandos. É bem simples, olha só:
+
+🧭 Passo a passo: Criar e subir o projeto direto no GitHub
+✅ 1. Acesse o GitHub
+Vá para https://github.com
+
+Faça login na sua conta
+
+✅ 2. Crie um novo repositório
+No canto superior direito, clique no botão "+" → "New repository"
+
+Preencha assim:
+
+Repository name: notas-atletas
+
+Description (opcional): Projeto de certificação - cálculo de notas de atletas
+
+Marque a opção Public
+
+Marque a opção Add a README file
+
+Clique em Create repository
+
+✅ 3. Adicione o arquivo notas-atletas.js
+Dentro do repositório recém-criado, clique no botão "Add file" → "Create new file"
+
+Nomeie o arquivo como: notas-atletas.js
+
+No campo de edição, cole o código do seu projeto:
+
+javascript
+
+
+Copiar
+let atletas = [
+  {
+    nome: "Cesar Abascal",
+    notas: [10, 9.34, 8.42, 10, 7.88]
+  },
+  {
+    nome: "Fernando Puntel",
+    notas: [8, 10, 10, 7, 9.33]
+  },
+  {
+    nome: "Daiane Jelinsky",
+    notas: [7, 10, 9.5, 9.5, 8]
+  },
+  {
+    nome: "Bruno Castro",
+    notas: [10, 10, 10, 9, 9.5]
+  }
+];
+
+function calcularMediaAtletas(listaAtletas) {
+  for (let i = 0; i < listaAtletas.length; i++) {
+    let atleta = listaAtletas[i];
+    let notas = atleta.notas.slice();
+    let notasOrdenadas = notas.sort((a, b) => a - b);
+    let notasValidas = notasOrdenadas.slice(1, 4);
+    let soma = 0;
+
+    notasValidas.forEach(function(nota) {
+      soma += nota;
+    });
+
+    let media = soma / notasValidas.length;
+
+    console.log(`Atleta: ${atleta.nome}`);
+    console.log(`Notas Obtidas: ${notas.join(",")}`);
+    console.log(`Média Válida: ${media.toFixed(2)}\n`);
+  }
+}
+
+calcularMediaAtletas(atletas);
+Role até o fim da página e clique em "Commit new file"
+
+✅ 4. Copie o link do repositório
+Na parte superior do repositório, copie o link da barra de endereço
+
+Vai ser algo como:
+
+Código
+
+
+Copiar
+https://github.com/seu-usuario/notas-atletas
+✅ 5. Cole o link no campo de entrega da plataforma DEVstart
+Volte para a página do projeto na DEVstart
+
+Cole o link no campo Link da solução
+
+Pronto! Projeto entregue com sucesso 🎉
+
+Se quiser, posso te ajudar a criar um README.md bonito para deixar seu repositório ainda mais completo. Quer que eu monte um modelo para você?
+
+
+
+
+
+Editar em uma página
+Você disse
+Explique o texto a seguir com base principalmente no conteúdo da página correspondente:
+Entrega  Você deverá criar um repositório na sua conta do GitHub chamado notas-atletas e adicionar na branch main/master um arquivo notas-atletas.js contendo a solução do projeto. Configure o repositório como público e insira o link para ele no campo Link da solução. Lembre-se de adicionar o link completo, começando com https://. Ele será parecido com isto:
+O Copilot disse
+Claro, Elisandra! Esse trecho faz parte das instruções finais do Projeto de Certificação 1 - Pontuação dos Atletas da plataforma DEVstart. Vamos destrinchar o que ele está pedindo com base no conteúdo da página:
+
+📦 O que significa "Entrega"
+Você precisa:
+
+1. Criar um repositório no GitHub
+O nome do repositório deve ser exatamente: notas-atletas
+
+Esse repositório será o local onde você vai guardar o seu projeto
+
+2. Adicionar o arquivo notas-atletas.js
+Esse arquivo deve conter o código da sua solução, ou seja, a função que:
+
+Recebe os dados dos atletas e suas notas
+
+Calcula a média válida (sem a maior e menor nota)
+
+Exibe o nome, as notas e a média de cada atleta
+
+3. Salvar esse arquivo na branch principal
+A branch principal pode se chamar main ou master, dependendo da configuração do seu GitHub
+
+É nela que o arquivo notas-atletas.js deve estar
+
+4. Configurar o repositório como público
+Isso permite que os avaliadores da DEVstart acessem seu projeto
+
+5. Inserir o link do repositório no campo "Link da solução"
+O link deve começar com https:// e seguir o padrão:
+
+Código
+
+
+Copiar
+https://github.com/seu-usuario/notas-atletas
+Esse link será usado para verificar se você completou o projeto corretamente
+
+💡 Dicas da página
+Você pode testar seu código colando ele em qualquer atividade do DEVstart e verificando a saída no console
+
+Criar um arquivo README.md explicando seu projeto é altamente recomendado — isso valoriza seu trabalho e chama atenção de recrutadores
+
+Se quiser, posso te ajudar a montar esse README.md agora mesmo ou revisar seu código antes de você subir. Me avise!
+
+
+
+
+
+Editar em uma página
+Você disse
+Explique o texto a seguir com base principalmente no conteúdo da página correspondente:
+Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
+O Copilot disse
+Esse texto aparece na interface de edição de arquivos no GitHub, como na página onde você está editando o README.md do seu repositório notas-atletas1
+.
+
+🧭 Explicação do texto
+Esse trecho oferece atalhos de teclado para facilitar a navegação entre os elementos interativos da página de edição:
+
+Ctrl + Shift + M: Alterna o comportamento da tecla Tab. Normalmente, o Tab insere espaços no texto. Com esse atalho, você pode mudar para que o Tab mova o foco para o próximo campo interativo (como botões ou menus).
+
+Esc + Tab: Outra forma de mover o foco para o próximo elemento interativo da página, útil se você estiver digitando no editor e quiser sair dele sem usar o mouse.
+
+💡 Por que isso é útil?
+Esses atalhos são especialmente úteis para quem prefere usar o teclado em vez do mouse, ou para pessoas com necessidades de acessibilidade. Eles ajudam a navegar entre botões como "Commit changes", "Cancel", ou campos de texto sem interromper o fluxo de edição.
+
+Se quiser, posso te mostrar mais atalhos úteis para editar e navegar no GitHub com agilidade!
+
+1
+github.com
+
+
+
+
+Editar em uma página
+Você disse
+como vou colocar esse arquivo que criei no meu computador no git hub para enviar para o devstart?
+O Copilot disse
+Ótimo, Elisandra! Você tem duas formas de subir o arquivo que criou no seu computador para o GitHub e entregar seu projeto para o DEVstart. Vou te mostrar o caminho mais fácil: usando o site do GitHub, sem precisar de terminal.
+
+🧭 Passo a passo para subir o arquivo pelo GitHub
+✅ 1. Acesse seu repositório
+Vá para https://github.com/elisandraferreira1701-maker/notas-atletas
+
+✅ 2. Clique em “Add file” > “Upload files”
+Isso vai abrir uma tela para você enviar arquivos do seu computador
+
+✅ 3. Envie o arquivo notas-atletas.js
+Clique em “Choose your files”
+
+Navegue até a pasta onde você salvou o arquivo no seu computador
+
+Selecione o arquivo notas-atletas.js
+
+✅ 4. Clique em “Commit changes”
+Role até o final da página
+
+Você pode escrever uma mensagem como: Adicionando solução do projeto
+
+Clique em “Commit changes”
+
+Pronto! Seu arquivo estará no repositório público.
+
+✅ 5. Copie o link do repositório
+O link será:
+
+Código
+
+
+Copiar
+https://github.com/elisandraferreira1701-maker/notas-atletas
+Cole esse link no campo Link da solução na plataforma DEVstart.
+
+Se quiser, posso te ajudar a revisar o conteúdo do seu arquivo ou criar um README.md para deixar seu projeto mais completo e profissional. Quer que eu monte um modelo para você?
+
+
+
+
+
+Editar em uma página
+Você disse
+Crie uma aplicação capaz de receber informações de um atleta, bem como calcular parâmetros e exibi-los para o usuário.
+
+Introdução
+
+Os organizadores da competição realizada durante o projeto anterior gostaram muito da sua solução proposta e do seu perfil de desenvolvimento. Com isso, eles resolveram fazer uma nova encomenda utilizando a linguagem JavaScript, onde você deverá criar um software capaz de receber informações dos atletas e exibir a categoria, IMC, média calculada e demais informações capturadas.
+
+Especificações
+
+Você deverá criar uma classe Atleta para concentrar os atributos e métodos dos atletas.
+
+A classe deverá receber os seguintes atributos:
+
+nome
+idade
+peso
+altura
+notas
+A classe deverá possuir os seguintes métodos:
+
+calculaCategoria(), para calcular a categoria do atleta;
+calculaIMC(), para calcular o IMC do atleta;
+calculaMediaValida(), para calcular a média válida do atleta.
+obtemNomeAtleta(), que retorna o nome do atleta
+obtemIdadeAtleta(), que retorna a idade do atleta
+obtemPesoAtleta(), que retorna o peso do atleta
+obtemNotasAtleta(), que retorna as notas do atleta
+obtemCategoria(), que retorna a categoria do atleta
+obtemIMC(), que retorna o IMC do atleta
+obtemMediaValida(), que retorna a média válida do atleta
+Utilize as seguintes regras:
+
+1. Para calcular a categoria
+
+Infantil: 9 a 11 anos
+Juvenil: 12 e 13 anos
+Intermediário: 14 e 15 anos
+Adulto: 16 a 30 anos
+Sem categoria: demais idades
+2. Para calcular o IMC
+
+Fórmula: imc = peso / (altura x altura)
+3. Para calcular a média válida
+
+Método: Utilize o metodologia abordada no Projeto de Certificação 1.
+Exemplo de entrada
+
+// Declara o atleta
+const atleta = new Atleta("Cesar Abascal",
+    30, 80, 1.70,
+    [10, 9.34, 8.42, 10, 7.88]);
+Exemplo de saída
+
+Nome: Cesar Abascal
+Idade: 30
+Peso: 80
+Altura: 1.7
+Notas: 10,9.34,8.42,10,7.88
+Categoria: Adulto
+IMC: 27.68166089965398
+Média válida: 9,25333333
+Entrega
+
+Você deverá criar um repositório na sua conta do GitHub chamado dados-atletas e adicionar na branch main/master um arquivo dados-atletas.js contendo a solução do projeto. Configure o repositório como público e insira o link para ele no campo Link da solução. Lembre-se de adicionar o link completo, começando com https://. Ele será parecido com isto:
+
+https://github.com/nomedeusuario/notas-atletas
+👉🏻 Dica 1: Para testar o seu projeto de certificação antes de enviá-lo, você pode abrir qualquer atividade do DEVstart, limpar o campo de digitação e inserir o código do seu projeto. Verifique a saída no console do DEVstart para se certificar de que seu projeto está funcionando corretamente.
+
+👉🏻 Dica 2: Você pode procurar por "Como criar um arquivo readme.md" no Google e aprender uma habilidade nova. Assim, você pode criar um arquivo readme.md contendo toda a explicação sobre o seu projeto e como executá-lo. Isso será um diferencial muito interessante para o seu projeto que chamará a atenção de futuros recrutadores.
+
+Link da solução
+
+JÁ COMPLETEI ESTE DESAFIO
+SAIR
+CONTINUAR
+O Copilot disse
+Perfeito, Elisandra! Aqui está a aplicação completa em JavaScript conforme as especificações do Projeto de Certificação 2 – Dados dos Atletas da plataforma DEVstart:
+
+📁 Arquivo: dados-atletas.js
+javascript
+
+
+Copiar
+class Atleta {
+  constructor(nome, idade, peso, altura, notas) {
+    this.nome = nome;
+    this.idade = idade;
+    this.peso = peso;
+    this.altura = altura;
+    this.notas = notas;
+  }
+
+  calculaCategoria() {
+    if (this.idade >= 9 && this.idade <= 11) {
+      return "Infantil";
+    } else if (this.idade >= 12 && this.idade <= 13) {
+      return "Juvenil";
+    } else if (this.idade >= 14 && this.idade <= 15) {
+      return "Intermediário";
+    } else if (this.idade >= 16 && this.idade <= 30) {
+      return "Adulto";
+    } else {
+      return "Sem categoria";
+    }
+  }
+
+  calculaIMC() {
+    return this.peso / (this.altura * this.altura);
+  }
+
+  calculaMediaValida() {
+    let notasOrdenadas = this.notas.slice().sort((a, b) => a - b);
+    let notasValidas = notasOrdenadas.slice(1, 4);
+    let soma = notasValidas.reduce((total, nota) => total + nota, 0);
+    return soma / notasValidas.length;
+  }
+
+  obtemNomeAtleta() {
+    return this.nome;
+  }
+
+  obtemIdadeAtleta() {
+    return this.idade;
+  }
+
+  obtemPesoAtleta() {
+    return this.peso;
+  }
+
+  obtemNotasAtleta() {
+    return this.notas;
+  }
+
+  obtemCategoria() {
+    return this.calculaCategoria();
+  }
+
+  obtemIMC() {
+    return this.calculaIMC();
+  }
+
+  obtemMediaValida() {
+    return this.calculaMediaValida();
+  }
+}
+
+// Exemplo de uso
+const atleta = new Atleta("Cesar Abascal", 30, 80, 1.70, [10, 9.34, 8.42, 10, 7.88]);
+
+console.log(`Nome: ${atleta.obtemNomeAtleta()}`);
+console.log(`Idade: ${atleta.obtemIdadeAtleta()}`);
+console.log(`Peso: ${atleta.obtemPesoAtleta()}`);
+console.log(`Altura: ${atleta.altura}`);
+console.log(`Notas: ${atleta.obtemNotasAtleta().join(",")}`);
+console.log(`Categoria: ${atleta.obtemCategoria()}`);
+console.log(`IMC: ${atleta.obtemIMC()}`);
+console.log(`Média válida: ${atleta.obtemMediaValida()}`);
+✅ Próximos passos para entrega
+Crie o repositório no GitHub
+
+Nome: dados-atletas
+
+Configure como público
+
+Adicione o arquivo dados-atletas.js com o código acima
+
+Teste o projeto
+
+Cole o código em qualquer atividade do DEVstart e verifique a saída no console
+
+(Opcional) Crie um README.md
+
+Explique o que o projeto faz, como executá-lo, e destaque suas habilidades
+
+Copie o link do repositório
+
+Exemplo: https://github.com/seu-usuario/dados-atletas
+
+Cole no campo Link da solução na plataforma DEVstart
+
+Se quiser, posso montar um modelo de README.md para você agora mesmo. Quer que eu crie um?
+
+
+
+
+
+Editar em uma página
+Você disse
+Crie uma aplicação capaz de receber informações de um atleta, bem como calcular parâmetros e exibi-los para o usuário.  Introdução  Os organizadores da competição realizada durante o projeto anterior gostaram muito da sua solução proposta e do seu perfil de desenvolvimento. Com isso, eles resolveram fazer uma nova encomenda utilizando a linguagem JavaScript, onde você deverá criar um software capaz de receber informações dos atletas e exibir a categoria, IMC, média calculada e demais informações capturadas.  Especificações  Você deverá criar uma classe Atleta para concentrar os atributos e métodos dos atletas.  A classe deverá receber os seguintes atributos:  nome idade peso altura notas A classe deverá possuir os seguintes métodos:  calculaCategoria(), para calcular a categoria do atleta; calculaIMC(), para calcular o IMC do atleta; calculaMediaValida(), para calcular a média válida do atleta. obtemNomeAtleta(), que retorna o nome do atleta obtemIdadeAtleta(), que retorna a idade do atleta obtemPesoAtleta(), que retorna o peso do atleta obtemNotasAtleta(), que retorna as notas do atleta obtemCategoria(), que retorna a categoria do atleta obtemIMC(), que retorna o IMC do atleta obtemMediaValida(), que retorna a média válida do atleta Utilize as seguintes regras:  1. Para calcular a categoria  Infantil: 9 a 11 anos Juvenil: 12 e 13 anos Intermediário: 14 e 15 anos Adulto: 16 a 30 anos Sem categoria: demais idades 2. Para calcular o IMC  Fórmula: imc = peso / (altura x altura) 3. Para calcular a média válida  Método: Utilize o metodologia abordada no Projeto de Certificação 1. Exemplo de entrada  // Declara o atleta const atleta = new Atleta("Cesar Abascal",     30, 80, 1.70,     [10, 9.34, 8.42, 10, 7.88]); Exemplo de saída  Nome: Cesar Abascal Idade: 30 Peso: 80 Altura: 1.7 Notas: 10,9.34,8.42,10,7.88 Categoria: Adulto IMC: 27.68166089965398 Média válida: 9,25333333 Entrega  Você deverá criar um repositório na sua conta do GitHub chamado dados-atletas e adicionar na branch main/master um arquivo dados-atletas.js contendo a solução do projeto. Configure o repositório como público e insira o link para ele no campo Link da solução. Lembre-se de adicionar o link completo, começando com https://. Ele será parecido com isto:  https://github.com/nomedeusuario/notas-atletas 👉🏻 Dica 1: Para testar o seu projeto de certificação antes de enviá-lo, você pode abrir qualquer atividade do DEVstart, limpar o campo de digitação e inserir o código do seu projeto. Verifique a saída no console do DEVstart para se certificar de que seu projeto está funcionando corretamente.  👉🏻 Dica 2: Você pode procurar por "Como criar um arquivo readme.md" no Google e aprender uma habilidade nova. Assim, você pode criar um arquivo readme.md contendo toda a explicação sobre o seu projeto e como executá-lo. Isso será um diferencial muito interessante para o seu projeto que chamará a atenção de futuros recrutadores.  Link da solução  JÁ COMPLETEI ESTE DESAFIO SAIR CONTINUAR
+O Copilot disse
+Claro, Elisandra! Aqui está a aplicação completa em JavaScript conforme as especificações do Projeto de Certificação 2 – Dados dos Atletas da plataforma DEVstart:
+
+📄 dados-atletas.js
+javascript
+
+
+Copiar
+class Atleta {
+  constructor(nome, idade, peso, altura, notas) {
+    this.nome = nome;
+    this.idade = idade;
+    this.peso = peso;
+    this.altura = altura;
+    this.notas = notas;
+  }
+
+  calculaCategoria() {
+    if (this.idade >= 9 && this.idade <= 11) {
+      return "Infantil";
+    } else if (this.idade >= 12 && this.idade <= 13) {
+      return "Juvenil";
+    } else if (this.idade >= 14 && this.idade <= 15) {
+      return "Intermediário";
+    } else if (this.idade >= 16 && this.idade <= 30) {
+      return "Adulto";
+    } else {
+      return "Sem categoria";
+    }
+  }
+
+  calculaIMC() {
+    return this.peso / (this.altura * this.altura);
+  }
+
+  calculaMediaValida() {
+    const notasOrdenadas = this.notas.slice().sort((a, b) => a - b);
+    const notasValidas = notasOrdenadas.slice(1, notasOrdenadas.length - 1);
+    const soma = notasValidas.reduce((total, nota) => total + nota, 0);
+    return soma / notasValidas.length;
+  }
+
+  obtemNomeAtleta() {
+    return this.nome;
+  }
+
+  obtemIdadeAtleta() {
+    return this.idade;
+  }
+
+  obtemPesoAtleta() {
+    return this.peso;
+  }
+
+  obtemNotasAtleta() {
+    return this.notas;
+  }
+
+  obtemCategoria() {
+    return this.calculaCategoria();
+  }
+
+  obtemIMC() {
+    return this.calculaIMC();
+  }
+
+  obtemMediaValida() {
+    return this.calculaMediaValida();
+  }
+}
+
+// Exemplo de uso:
+const atleta = new Atleta("Cesar Abascal", 30, 80, 1.70, [10, 9.34, 8.42, 10, 7.88]);
+
+console.log(`Nome: ${atleta.obtemNomeAtleta()}`);
+console.log(`Idade: ${atleta.obtemIdadeAtleta()}`);
+console.log(`Peso: ${atleta.obtemPesoAtleta()}`);
+console.log(`Altura: ${atleta.altura}`);
+console.log(`Notas: ${atleta.obtemNotasAtleta().join(",")}`);
+console.log(`Categoria: ${atleta.obtemCategoria()}`);
+console.log(`IMC: ${atleta.obtemIMC()}`);
+console.log(`Média válida: ${atleta.obtemMediaValida()}`);
+✅ Como entregar o projeto
+Crie um repositório no GitHub
+
+Nome: dados-atletas
+
+Marque como público
+
+Adicione um arquivo chamado dados-atletas.js com o código acima
+
+Teste seu código
+
+Copie e cole o código no console de uma atividade do DEVstart para verificar se a saída está correta
+
+(Opcional) Crie um README.md
+
+Explique o que o projeto faz, como executar e quais habilidades você aplicou
+
+Copie o link do repositório
+
+Exemplo: https://github.com/seu-usuario/dados-atletas
+
+Cole no campo Link da solução na plataforma DEVstart
+
+Se quiser, posso criar um modelo de README.md para você deixar seu repositório ainda mais profissional. Deseja que eu faça isso agora?
+
+
+
+
+
+Editar em uma página
+Você disse
+Crie uma aplicação capaz de receber informações de um atleta, bem como calcular parâmetros e exibi-los para o usuário.
+
+Introdução
+
+Os organizadores da competição realizada durante o projeto anterior gostaram muito da sua solução proposta e do seu perfil de desenvolvimento. Com isso, eles resolveram fazer uma nova encomenda utilizando a linguagem JavaScript, onde você deverá criar um software capaz de receber informações dos atletas e exibir a categoria, IMC, média calculada e demais informações capturadas.
+
+Especificações
+
+Você deverá criar uma classe Atleta para concentrar os atributos e métodos dos atletas.
+
+A classe deverá receber os seguintes atributos:
+
+nome
+idade
+peso
+altura
+notas
+A classe deverá possuir os seguintes métodos:
+
+calculaCategoria(), para calcular a categoria do atleta;
+calculaIMC(), para calcular o IMC do atleta;
+calculaMediaValida(), para calcular a média válida do atleta.
+obtemNomeAtleta(), que retorna o nome do atleta
+obtemIdadeAtleta(), que retorna a idade do atleta
+obtemPesoAtleta(), que retorna o peso do atleta
+obtemNotasAtleta(), que retorna as notas do atleta
+obtemCategoria(), que retorna a categoria do atleta
+obtemIMC(), que retorna o IMC do atleta
+obtemMediaValida(), que retorna a média válida do atleta
+Utilize as seguintes regras:
+
+1. Para calcular a categoria
+
+Infantil: 9 a 11 anos
+Juvenil: 12 e 13 anos
+Intermediário: 14 e 15 anos
+Adulto: 16 a 30 anos
+Sem categoria: demais idades
+2. Para calcular o IMC
+
+Fórmula: imc = peso / (altura x altura)
+3. Para calcular a média válida
+
+Método: Utilize o metodologia abordada no Projeto de Certificação 1.
+Exemplo de entrada
+
+// Declara o atleta
+const atleta = new Atleta("Cesar Abascal",
+    30, 80, 1.70,
+    [10, 9.34, 8.42, 10, 7.88]);
+Exemplo de saída
+
+Nome: Cesar Abascal
+Idade: 30
+Peso: 80
+Altura: 1.7
+Notas: 10,9.34,8.42,10,7.88
+Categoria: Adulto
+IMC: 27.68166089965398
+Média válida: 9,25333333
+Entrega
+
+Você deverá criar um repositório na sua conta do GitHub chamado dados-atletas e adicionar na branch main/master um arquivo dados-atletas.js contendo a solução do projeto. Configure o repositório como público e insira o link para ele no campo Link da solução. Lembre-se de adicionar o link completo, começando com https://. Ele será parecido com isto:
+
+https://github.com/nomedeusuario/notas-atletas
+👉🏻 Dica 1: Para testar o seu projeto de certificação antes de enviá-lo, você pode abrir qualquer atividade do DEVstart, limpar o campo de digitação e inserir o código do seu projeto. Verifique a saída no console do DEVstart para se certificar de que seu projeto está funcionando corretamente.
+
+👉🏻 Dica 2: Você pode procurar por "Como criar um arquivo readme.md" no Google e aprender uma habilidade nova. Assim, você pode criar um arquivo readme.md contendo toda a explicação sobre o seu projeto e como executá-lo. Isso será um
+O Copilot disse
+Claro, Elisandra! Aqui está a aplicação completa em JavaScript que atende todas as especificações do Projeto de Certificação 2 – Dados dos Atletas da plataforma DEVstart:
+
+📄 dados-atletas.js
+javascript
+
+
+Copiar
+class Atleta {
+  constructor(nome, idade, peso, altura, notas) {
+    this.nome = nome;
+    this.idade = idade;
+    this.peso = peso;
+    this.altura = altura;
+    this.notas = notas;
+  }
+
+  calculaCategoria() {
+    if (this.idade >= 9 && this.idade <= 11) {
+      return "Infantil";
+    } else if (this.idade >= 12 && this.idade <= 13) {
+      return "Juvenil";
+    } else if (this.idade >= 14 && this.idade <= 15) {
+      return "Intermediário";
+    } else if (this.idade >= 16 && this.idade <= 30) {
+      return "Adulto";
+    } else {
+      return "Sem categoria";
+    }
+  }
+
+  calculaIMC() {
+    return this.peso / (this.altura * this.altura);
+  }
+
+  calculaMediaValida() {
+    const notasOrdenadas = this.notas.slice().sort((a, b) => a - b);
+    const notasValidas = notasOrdenadas.slice(1, notasOrdenadas.length - 1);
+    const soma = notasValidas.reduce((total, nota) => total + nota, 0);
+    return soma / notasValidas.length;
+  }
+
+  obtemNomeAtleta() {
+    return this.nome;
+  }
+
+  obtemIdadeAtleta() {
+    return this.idade;
+  }
+
+  obtemPesoAtleta() {
+    return this.peso;
+  }
+
+  obtemNotasAtleta() {
+    return this.notas;
+  }
+
+  obtemCategoria() {
+    return this.calculaCategoria();
+  }
+
+  obtemIMC() {
+    return this.calculaIMC();
+  }
+
+  obtemMediaValida() {
+    return this.calculaMediaValida();
+  }
+}
+
+
+
+
+
+
+
+ 
